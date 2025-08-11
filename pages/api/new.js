@@ -15,7 +15,7 @@
  * - password - Kn96BYw4UbM7QUtR
  */
 
-import { MongoClient } from "mongodb";
+import { insertMeetup } from "../../db/index.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -31,25 +31,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const client = await MongoClient.connect(
-      // database - meetups
-      `mongodb+srv://rajapaksharmpap:Kn96BYw4UbM7QUtR@react-course.sb0i2q1.mongodb.net/meetups?retryWrites=true&w=majority&appName=react-course`
-    );
-    const db = client.db();
-
-    // collections in NoSQL DBs === tables in SQL DBs
-    const meetupsCollection = db.collection("meetups");
-
-    // inserts a single document to MongoDB collection (document in NoSQL === row/record in SQL)
-    const newMeetup = await meetupsCollection.insertOne({
-      title,
-      image,
-      address,
-      description,
-    });
-    console.log(newMeetup);
-
-    client.close();
+    await insertMeetup({ title, image, address, description });
   } catch (error) {
     return res.status(500).json({ message: "internal server error" });
   }

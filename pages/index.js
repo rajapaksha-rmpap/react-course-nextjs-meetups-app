@@ -25,25 +25,18 @@
 
 import MeetupList from "../components/meetups/MeetupList.js";
 
-const DUMMY_MEETUP_LIST = [
-  {
-    id: "m1",
-    title: "First React Meetup",
-    image:
-      "https://tse3.mm.bing.net/th/id/OIP.bBF9YhOB6ISBaTJBLv51CQHaE8?cb=thfc1&rs=1&pid=ImgDetMain&o=7&rm=3",
-    address: "building 01, London",
-  },
-];
+import { getAllMeetups } from "../db/index.js";
 
 // Static Generation (SSG)
 export async function getStaticProps() {
   console.log("HomePage - getStaticProps - I'm here");
 
-  // await for some async operation (DB, external API) to be resolved
+  // get all meetups from the database
+  const meetupList = await getAllMeetups();
 
   return {
     props: {
-      meetupList: DUMMY_MEETUP_LIST,
+      meetupList,
     },
     // revalidate: 10, // 10 seconds
   };
@@ -53,11 +46,12 @@ export async function getStaticProps() {
 // export async function getServerSideProps() {
 //   console.log("HomePage - getServerSideProps - I'm here");
 
-//   // await for some async operation (DB, external API) to be resolved
+//   // get all meetups from the database
+//  const meetupList = await getAllMeetups();
 
 //   return {
 //     props: {
-//       meetupList: DUMMY_MEETUP_LIST,
+//       meetupList,
 //     },
 //   };
 // }
