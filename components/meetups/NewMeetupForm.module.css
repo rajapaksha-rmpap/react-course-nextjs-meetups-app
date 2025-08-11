@@ -43,3 +43,22 @@
   background-color: #a50e48;
   border-color: #a50e48;
 }
+
+.actions button:disabled {
+  cursor: not-allowed;
+
+  background-color: rgb(225, 74, 132);
+}
+
+.error {
+  width: 100%;
+  padding: 20px;
+  border: 4px solid red;
+  border-radius: 10px;
+  margin-bottom: 10px;
+
+  text-align: start;
+
+  background-color: rgb(255, 212, 223);
+  color: red;
+}
