@@ -16,6 +16,8 @@
 
 import MeetupDetails from "../components/meetups/MeetupDetails.js";
 
+import { getAllMeetups, getMeetup } from "../db/index.js";
+
 const DUMMY_MEETUP = {
   id: "m1",
   title: "MEETUP TITLE",
@@ -25,21 +27,30 @@ const DUMMY_MEETUP = {
   description: "Here is a simple description of the meetup event.",
 };
 
+// executed only during the build process
 export async function getStaticPaths() {
-  // fetch all the possible path values from a database, or ...
+  // fetch all the meetup event IDs from the database
+  const meetups = await getAllMeetups();
 
   return {
-    paths: [{ params: { meetupId: "m1" } }, { params: { meetupId: "m2" } }],
+    paths: meetups.map((meetup) => {
+      return { params: { meetupId: meetup.id } };
+    }),
     fallback: false,
   };
 }
 
-export async function getStaticProps() {
-  // fetch the meetup event data from the backend database
+export async function getStaticProps({ params }) {
+  // fetch the meetup event data from the database
+  const meetupDetails = await getMeetup(params.meetupId);
+
+  if (!meetupDetails) {
+    return { notFound: true }; // render the default 404 error page
+  }
 
   return {
     props: {
-      meetupDetails: DUMMY_MEETUP,
+      meetupDetails,
     },
   };
 }
