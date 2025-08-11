@@ -14,18 +14,11 @@
  *    supporting path parameter value combination, the user will get a 404 error.
  */
 
+import Head from "next/head";
+
 import MeetupDetails from "../components/meetups/MeetupDetails.js";
 
 import { getAllMeetups, getMeetup } from "../db/index.js";
-
-const DUMMY_MEETUP = {
-  id: "m1",
-  title: "MEETUP TITLE",
-  image:
-    "https://tse3.mm.bing.net/th/id/OIP.bBF9YhOB6ISBaTJBLv51CQHaE8?cb=thfc1&rs=1&pid=ImgDetMain&o=7&rm=3",
-  address: "No 1, Street 1, City 1, Country",
-  description: "Here is a simple description of the meetup event.",
-};
 
 // executed only during the build process
 export async function getStaticPaths() {
@@ -56,5 +49,19 @@ export async function getStaticProps({ params }) {
 }
 
 export default function MeetupDetailsPage({ meetupDetails }) {
-  return <MeetupDetails {...meetupDetails} />;
+  return (
+    <>
+      <Head>
+        <title>{meetupDetails.title || "Meetup Event"}</title>
+        <meta
+          name="description"
+          content={
+            meetupDetails.description ||
+            "A short description for the meetup event"
+          }
+        />
+      </Head>
+      <MeetupDetails {...meetupDetails} />
+    </>
+  );
 }

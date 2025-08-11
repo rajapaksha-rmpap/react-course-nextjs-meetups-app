@@ -23,6 +23,8 @@
  *    request and more.
  */
 
+import Head from "next/head.js";
+
 import MeetupList from "../components/meetups/MeetupList.js";
 
 import { getAllMeetups } from "../db/index.js";
@@ -57,5 +59,17 @@ export async function getStaticProps() {
 // }
 
 export default function HomePage({ meetupList }) {
-  return <MeetupList meetups={meetupList} />;
+  return (
+    <>
+      <Head>
+        <title>Events with Next.js</title>
+        <meta
+          name="description"
+          content="View all upcoming meetups and create new events with our newest web app powered by Next.js"
+        />
+        <link rel="icon" href="/favicon.ico" />
+      </Head>
+      <MeetupList meetups={meetupList} />
+    </>
+  );
 }

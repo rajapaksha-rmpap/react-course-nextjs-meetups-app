@@ -1,3 +1,4 @@
+import Head from "next/head";
 import { useRouter } from "next/router.js";
 import { useMutation } from "@tanstack/react-query";
 
@@ -40,11 +41,20 @@ export default function NewEventPage() {
   }
 
   return (
-    <NewMeetupForm
-      isSubmitting={isPending}
-      isError={isError}
-      error={error}
-      onAddMeetup={handleAddMeetup}
-    />
+    <>
+      <Head>
+        <title>Add a New Meetup</title>
+        <meta
+          name="description"
+          content="Add a new meetup for an upcoming event"
+        />
+      </Head>
+      <NewMeetupForm
+        isSubmitting={isPending}
+        isError={isError}
+        error={error}
+        onAddMeetup={handleAddMeetup}
+      />
+    </>
   );
 }
