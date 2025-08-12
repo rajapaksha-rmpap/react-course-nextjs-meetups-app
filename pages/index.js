@@ -40,7 +40,7 @@ export async function getStaticProps() {
     props: {
       meetupList,
     },
-    // revalidate: 10, // 10 seconds
+    revalidate: 3600 * 24, // 1 day
   };
 }
 

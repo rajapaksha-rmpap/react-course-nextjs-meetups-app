@@ -29,7 +29,7 @@ export async function getStaticPaths() {
     paths: meetups.map((meetup) => {
       return { params: { meetupId: meetup.id } };
     }),
-    fallback: false,
+    fallback: "blocking",
   };
 }
 

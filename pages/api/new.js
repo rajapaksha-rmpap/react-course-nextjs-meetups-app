@@ -9,12 +9,6 @@
 
 // route = [domain]/api/new
 
-/**
- * MongoDB
- * - username - rajapaksharmpap
- * - password - Kn96BYw4UbM7QUtR
- */
-
 import { insertMeetup } from "../../db/index.js";
 
 export default async function handler(req, res) {
@@ -33,7 +27,17 @@ export default async function handler(req, res) {
   try {
     await insertMeetup({ title, image, address, description });
   } catch (error) {
+    console.log("/api/new - failed to insert to the database");
+    console.log(error);
     return res.status(500).json({ message: "internal server error" });
+  }
+
+  // revalidate the home page to load the new event into all meetups page
+  try {
+    await res.revalidate("/");
+    console.log("/api/new - successfully revalidated the home page");
+  } catch (error) {
+    console.log("/api/new - failed to revalidate the home page");
   }
 
   res.status(201).json({

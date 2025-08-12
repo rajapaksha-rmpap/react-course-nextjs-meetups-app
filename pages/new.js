@@ -27,10 +27,11 @@ export default function NewEventPage() {
   const router = useRouter();
   const { mutate, isPending, isError, error } = useMutation({
     mutationFn: postNewMeetup,
-    onSuccess: () => {
+    onSuccess: async () => {
       console.log(
         "NewEventPage - handleAddMeetup - successfully created a new event"
       );
+
       router.push("/"); // navigate back to the home page
     },
   });
